@@ -42,7 +42,7 @@ src/
 │   ├── index.ts                ← REGISTRO DAS LOJAS (rota → config)
 │   ├── brava/config.ts         dados + cardápio da Brava
 │   └── salgateria-nova-brasilia/
-│       ├── config.ts           ← DADOS DA LOJA (contatos, horário, encomendas, entrega, WhatsApp, cores)
+│       ├── config.ts           ← DADOS DA LOJA (contatos, horário, encomendas, WhatsApp, cores)
 │       └── products.ts         ← CARDÁPIO (categorias, produtos, sabores, preços)
 ├── components/
 │   ├── Menu.tsx                página principal (escolhe o fluxo pela config da loja)
@@ -51,13 +51,13 @@ src/
 │   ├── encomenda/              fluxo encomenda (salgateria)
 │   │   ├── FacadeHeader.tsx       cabeçalho com as cores da fachada
 │   │   ├── MixBuilderSheet.tsx    "monte seu cento" (sabores de 10 em 10, fecha em 50/100)
-│   │   ├── EncomendaCartSheet.tsx sacola → checkout (data, horário, entrega) → WhatsApp
+│   │   ├── EncomendaCartSheet.tsx sacola → checkout (data, horário) → WhatsApp
 │   │   ├── AboutSection.tsx       "Como encomendar", endereço, horário, telefones
 │   │   └── DevNotice.tsx          aviso de TODO (só em `npm run dev`)
 │   └── …                       cards, sheets e peças compartilhadas
 ├── context/                    StoreContext (loja atual) e CartContext (sacola no localStorage)
 ├── lib/
-│   ├── mix.ts                  preço por cento/meio cento e nomes ("1 cento misto")
+│   ├── mix.ts                  preço por cento/meio cento e nomes ("1 cento de fritos")
 │   ├── schedule.ts             datas/horários válidos (antecedência, dias fechados, fuso da loja)
 │   ├── encomenda.ts            mensagem do WhatsApp da salgateria
 │   ├── order.ts                mensagem do WhatsApp da Brava
@@ -88,7 +88,7 @@ src/
 - Há dois centos, **fritos** e **assados** (não se misturam). `kind: "mix"` abre o "monte seu cento". Em `mix` ficam `pricePerHundred`, `pricePerHalf`, o incremento (`step`), o fechamento (`batch: 50`) e os sabores. Um sabor pode cobrar a mais com `extraPerHundred`.
 - `orderable: false` deixa o item só como vitrine: aparece com foto, descrição e preço, mas sem botão de pedir. É o caso dos **salgados avulsos** (preço único em `PRECO_AVULSO`) e das **bebidas** (refrigerante lata e suco do dia), vendidos e consumidos só no balcão.
 - `kind: "pack"` é um pacote fechado (só por encomenda). Sem `kind`, o item é vendido por unidade.
-- `tags: ["frito" | "assado" | "congelado"]` viram etiquetas no card.
+- `tags: ["frito" | "assado"]` viram etiquetas no card.
 - `image: ""` mostra o placeholder ilustrado. Para usar uma foto real, coloque o arquivo em `public/produtos/` e use `image: "/produtos/coxinha.jpg"`.
 - `examplePrice: true` marca preço de exemplo. Enquanto houver algum, a página mostra "Preços ilustrativos".
 
