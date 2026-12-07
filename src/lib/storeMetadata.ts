@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import type { StoreKey } from "@/stores";
 import type { StoreConfig } from "@/types";
 
 /** URL pública do site (para as imagens de prévia no WhatsApp/Instagram) */
@@ -11,22 +10,21 @@ export function siteUrl(): URL {
   return new URL("http://localhost:3000");
 }
 
-export function storeMetadata(config: StoreConfig, key: StoreKey, path: string): Metadata {
-  const encomenda = config.checkoutFlow === "encomenda";
-  const title = encomenda ? `${config.name} · Cardápio e encomendas` : `${config.name} · Cardápio Digital`;
-  const ogTitle = encomenda ? `${config.name} · Encomende pelo WhatsApp` : `${config.name} · Peça pelo WhatsApp`;
-  // Sem foto de capa: usa a imagem gerada com as cores e o nome da loja
-  const image = config.images.banner || `/og/${key}`;
+export function storeMetadata(config: StoreConfig): Metadata {
+  const title = `${config.name} · Cardápio e encomendas`;
+  const ogTitle = `${config.name} · Encomende pelo WhatsApp`;
+  // Sem foto de capa: usa a imagem gerada com as cores e o nome da loja (src/app/og/route.tsx)
+  const image = config.images.banner || "/og";
 
   return {
     title,
     description: config.description,
-    alternates: { canonical: path },
+    alternates: { canonical: "/" },
     openGraph: {
       title: ogTitle,
       description: config.description,
       siteName: config.name,
-      url: path,
+      url: "/",
       images: config.images.banner ? [image] : [{ url: image, width: 1200, height: 630, alt: config.name }],
       locale: "pt_BR",
       type: "website",
@@ -40,6 +38,6 @@ export function storeViewport(config: StoreConfig): Viewport {
     width: "device-width",
     initialScale: 1,
     viewportFit: "cover",
-    themeColor: config.theme.browserColor ?? "#0a0a0c",
+    themeColor: config.theme.browserColor ?? config.theme.primary,
   };
 }

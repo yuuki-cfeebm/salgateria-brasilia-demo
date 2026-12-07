@@ -10,8 +10,8 @@
   --color-muted: #a1a1aa;
   --color-subtle: #71717a;
   /*
-   * Padrão = tema escuro da Brava. Cada loja sobrescreve o que quiser pelo
-   * theme da sua config (ver src/lib/theme.ts).
+   * Cores padrão. A loja sobrescreve as que definir no
+   * theme de src/data/store.ts (ver src/lib/theme.ts).
    */
   --color-brand: #f5a524;
   --color-brand-fg: #1a1000;
@@ -21,7 +21,7 @@
   --color-danger: #f87171;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-baloo), var(--font-inter), ui-sans-serif, sans-serif;
 
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-slide-up: slide-up 0.3s cubic-bezier(0.32, 0.72, 0, 1);

@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { AtSign, CalendarClock, Clock, CreditCard, Info, MapPin, Navigation, Phone, Store } from "lucide-react";
-import { useEncomendaStore } from "@/context/StoreContext";
+import { useStore } from "@/context/StoreContext";
 import { ENCOMENDA_PAYMENT_LABELS } from "@/lib/encomenda";
 import { todayIndex } from "@/lib/storeStatus";
 
 /** Seção "Sobre / Como encomendar": passo a passo, endereço, horário, telefones */
 export function AboutSection({ id }: { id: string }) {
-  const store = useEncomendaStore();
+  const store = useStore();
   const [today, setToday] = useState(-1);
   useEffect(() => setToday(todayIndex(store)), [store]);
 

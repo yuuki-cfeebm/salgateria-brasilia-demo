@@ -20,7 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useEncomendaStore } from "@/context/StoreContext";
+import { useStore } from "@/context/StoreContext";
 import { lineTotal } from "@/lib/cart";
 import {
   buildEncomendaMessage,
@@ -42,7 +42,7 @@ import { Field, inputCls, OptionCard, Row } from "../form";
 import { ProductImage } from "../ProductImage";
 import { QuantityStepper } from "../QuantityStepper";
 import { Sheet } from "../Sheet";
-import { useStoreStatus } from "../StoreHeader";
+import { useStoreStatus } from "../StoreStatus";
 
 type Step = "cart" | "checkout" | "done";
 type Sent = { number: string; message: string; url: string | null; summary: string };
@@ -119,7 +119,7 @@ function ItemDetails({ item }: { item: CartItem }) {
 }
 
 function CartStep({ onClose, onNext }: { onClose: () => void; onNext: () => void }) {
-  const store = useEncomendaStore();
+  const store = useStore();
   const { items, subtotal, setQuantity, clear } = useCart();
   const hasExamplePrices = store.products.some((p) => p.examplePrice);
 
@@ -212,7 +212,7 @@ const REMEMBERED: (keyof FormState)[] = ["customerName", "phone", "address", "ne
 const PAYMENT_ICONS = { pix: QrCode, card: CreditCard, cash: Banknote } as const;
 
 function CheckoutStep({ onSent }: { onSent: (sent: Sent) => void }) {
-  const store = useEncomendaStore();
+  const store = useStore();
   const formKey = `checkout:${store.slug}`;
   const { items, subtotal, clear } = useCart();
   const status = useStoreStatus();

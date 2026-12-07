@@ -5,17 +5,14 @@ import { SearchX, Sparkles } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
 import type { Product } from "@/types";
 import { CartBar } from "./CartBar";
-import { CartSheet } from "./CartSheet";
 import { CategoryNav, type NavTab } from "./CategoryNav";
 import { AboutSection } from "./encomenda/AboutSection";
 import { DevNotice } from "./encomenda/DevNotice";
 import { EncomendaCartSheet } from "./encomenda/EncomendaCartSheet";
 import { FacadeHeader } from "./encomenda/FacadeHeader";
 import { MixBuilderSheet } from "./encomenda/MixBuilderSheet";
-import { InfoSheet } from "./InfoSheet";
 import { FeaturedCard, ProductCard } from "./ProductCard";
 import { ProductSheet } from "./ProductSheet";
-import { StoreHeader } from "./StoreHeader";
 
 const FEATURED_ID = "destaques";
 const ABOUT_ID = "como-encomendar";
@@ -34,13 +31,11 @@ const normalize = (s: string) =>
 
 export function Menu() {
   const store = useStore();
-  const encomenda = store.checkoutFlow === "encomenda";
 
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState(FEATURED_ID);
   const [selected, setSelected] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
-  const [infoOpen, setInfoOpen] = useState(false);
   const [bump, setBump] = useState(0);
   const clickScrolling = useRef(false);
 
@@ -59,9 +54,9 @@ export function Menu() {
     () => [
       ...(featured.length ? [{ id: FEATURED_ID, name: store.featuredTitle }] : []),
       ...sections.map((s) => ({ id: s.id, name: s.name })),
-      ...(encomenda ? [{ id: ABOUT_ID, name: "Como encomendar" }] : []),
+      { id: ABOUT_ID, name: "Como encomendar" },
     ],
-    [featured, sections, store, encomenda],
+    [featured, sections, store],
   );
 
   const results = useMemo(() => {
@@ -108,8 +103,8 @@ export function Menu() {
 
   return (
     <div className="min-h-dvh pb-32">
-      {encomenda && <DevNotice />}
-      {encomenda ? <FacadeHeader onOpenAbout={openAbout} /> : <StoreHeader onOpenInfo={() => setInfoOpen(true)} />}
+      <DevNotice />
+      <FacadeHeader onOpenAbout={openAbout} />
 
       <div className="h-6" />
       {/* Filho direto do container alto para o position: sticky funcionar durante toda a rolagem */}
@@ -176,7 +171,7 @@ export function Menu() {
               </section>
             ))}
 
-            {encomenda && <AboutSection id={ABOUT_ID} />}
+            <AboutSection id={ABOUT_ID} />
           </>
         )}
 
@@ -184,30 +179,15 @@ export function Menu() {
           <p>
             © {new Date().getFullYear()} {store.name} · {store.address}
           </p>
-          {store.checkoutFlow === "encomenda" ? (
-            <>
-              <p className="mt-1">Pedidos e encomendas finalizados pelo WhatsApp</p>
-              {store.products.some((p) => p.examplePrice) && <p className="mt-1 italic">{store.examplePricesNotice}</p>}
-            </>
-          ) : (
-            <p className="mt-1">Pedidos finalizados pelo WhatsApp {store.phoneDisplay}</p>
-          )}
+          <p className="mt-1">Pedidos e encomendas finalizados pelo WhatsApp</p>
+          {store.products.some((p) => p.examplePrice) && <p className="mt-1 italic">{store.examplePricesNotice}</p>}
         </footer>
       </main>
 
       <CartBar onOpen={() => setCartOpen(true)} bump={bump} />
       <ProductSheet product={selected?.kind === "mix" ? null : selected} onClose={() => setSelected(null)} onAdded={onAdded} />
-      {encomenda ? (
-        <>
-          <MixBuilderSheet product={selected?.kind === "mix" ? selected : null} onClose={() => setSelected(null)} onAdded={onAdded} />
-          <EncomendaCartSheet open={cartOpen} onClose={() => setCartOpen(false)} />
-        </>
-      ) : (
-        <>
-          <CartSheet open={cartOpen} onClose={() => setCartOpen(false)} />
-          <InfoSheet open={infoOpen} onClose={() => setInfoOpen(false)} />
-        </>
-      )}
+      <MixBuilderSheet product={selected?.kind === "mix" ? selected : null} onClose={() => setSelected(null)} onAdded={onAdded} />
+      <EncomendaCartSheet open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   );
 }

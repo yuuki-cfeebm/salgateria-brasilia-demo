@@ -1,26 +1,17 @@
 import { ImageResponse } from "next/og";
-import { isStoreKey, storeKeys, stores } from "@/stores";
+import { storeConfig as store } from "@/data/store";
 
 /**
- * Imagem de prévia do link (WhatsApp, Instagram…) para lojas sem foto de capa.
- * Gerada no build: /og/salgateria-nova-brasilia
+ * Imagem de prévia do link (WhatsApp, Instagram…) enquanto a loja não tem foto de capa.
+ * Gerada no build: /og
  */
 export const dynamic = "force-static";
-export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return storeKeys.map((store) => ({ store }));
-}
-
-export async function GET(_req: Request, { params }: { params: Promise<{ store: string }> }) {
-  const { store: key } = await params;
-  if (!isStoreKey(key)) return new Response("Not found", { status: 404 });
-  const store = stores[key];
+export async function GET() {
   const brand = store.theme.primary;
   const accent = store.theme.palette?.accent ?? "#ffc72c";
   const [first, ...rest] = store.name.split(" ");
-  const subtitle =
-    store.checkoutFlow === "encomenda" ? "Cardápio e encomendas pelo WhatsApp" : "Cardápio digital · Peça pelo WhatsApp";
+  const subtitle = "Cardápio e encomendas pelo WhatsApp";
 
   return new ImageResponse(
     (

@@ -1,13 +1,20 @@
 /**
  * Pedido no fluxo de encomenda (salgateria): tipos, totais e a mensagem do WhatsApp.
  */
-import type { CartItem, EncomendaStoreConfig, PaymentMethod } from "@/types";
+import type { CartItem, StoreConfig, PaymentMethod } from "@/types";
 import { cartSubtotal, lineTotal } from "./cart";
 import { formatBRL } from "./format";
 import { formatSchedule } from "./schedule";
 
-/** Número aleatório de 4 dígitos e link do WhatsApp: os mesmos da Brava (api.whatsapp.com preserva os emojis) */
-export { generateOrderNumber, buildWhatsAppUrl } from "./order";
+/** Número do pedido: 4 dígitos aleatórios */
+export function generateOrderNumber(): string {
+  return String(Math.floor(1000 + Math.random() * 9000));
+}
+
+/** Link do WhatsApp com a mensagem (api.whatsapp.com preserva os emojis; wa.me corrompe alguns) */
+export function buildWhatsAppUrl(phone: string, message: string) {
+  return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(message)}`;
+}
 
 export type EncomendaOrderType = "encomenda" | "hoje";
 export type Fulfillment = "retirada" | "entrega";
@@ -54,9 +61,9 @@ export const isValidPhone = (value: string) => {
   return digits.length === 10 || digits.length === 11;
 };
 
-/** Mensagem no mesmo estilo da Brava: emojis, divisórias, número do pedido e seções */
+/** Mensagem formatada: emojis, divisórias, número do pedido e seções */
 export function buildEncomendaMessage(
-  config: EncomendaStoreConfig,
+  config: StoreConfig,
   items: CartItem[],
   data: EncomendaCheckout,
   orderNumber: string,

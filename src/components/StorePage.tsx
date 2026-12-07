@@ -1,15 +1,15 @@
 import { CartProvider } from "@/context/CartContext";
 import { StoreProvider } from "@/context/StoreContext";
+import { storeConfig } from "@/data/store";
 import { themeCss } from "@/lib/theme";
-import { stores, type StoreKey } from "@/stores";
 import { Menu } from "./Menu";
 
-/** Página completa de uma loja: tema + dados + sacola + cardápio */
-export function StorePage({ storeKey }: { storeKey: StoreKey }) {
+/** Página da loja: tema + dados + sacola + cardápio */
+export function StorePage() {
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: themeCss(stores[storeKey]) }} />
-      <StoreProvider storeKey={storeKey}>
+      <style dangerouslySetInnerHTML={{ __html: themeCss(storeConfig) }} />
+      <StoreProvider>
         <CartProvider>
           <Menu />
         </CartProvider>

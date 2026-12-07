@@ -5,9 +5,9 @@
  * representado como milissegundos de uma data UTC com os mesmos números.
  * Assim a comparação não depende do fuso do celular do cliente.
  */
-import type { EncomendaStoreConfig } from "@/types";
+import type { StoreConfig } from "@/types";
 
-type ScheduleConfig = Pick<EncomendaStoreConfig, "openingHours" | "timezone" | "orders">;
+type ScheduleConfig = Pick<StoreConfig, "openingHours" | "timezone" | "orders">;
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;

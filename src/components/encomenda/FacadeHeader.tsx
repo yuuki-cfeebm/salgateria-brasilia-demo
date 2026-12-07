@@ -1,15 +1,15 @@
 "use client";
 
 import { Clock, Info, MapPin, Star, Wallet } from "lucide-react";
-import { useEncomendaStore } from "@/context/StoreContext";
-import { StatusBadge, useStoreStatus } from "../StoreHeader";
+import { useStore } from "@/context/StoreContext";
+import { StatusBadge, useStoreStatus } from "../StoreStatus";
 
 /**
  * Cabeçalho ilustrado com as cores da fachada (toldo vermelho e letreiro amarelo).
  * Usado quando a loja ainda não tem foto de capa.
  */
 export function FacadeHeader({ onOpenAbout }: { onOpenAbout: () => void }) {
-  const store = useEncomendaStore();
+  const store = useStore();
   const status = useStoreStatus();
   const [first, ...rest] = store.name.split(" ");
   const hasExamplePrices = store.products.some((p) => p.examplePrice);

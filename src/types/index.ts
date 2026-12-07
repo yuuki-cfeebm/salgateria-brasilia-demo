@@ -92,19 +92,13 @@ export type Product = {
   examplePrice?: boolean;
 };
 
-export type Neighborhood = {
-  id: string;
-  name: string;
-  fee: number;
-};
-
 export type OpeningDay =
   | { label: string; open: string; close: string }
   | { label: string; closed: true };
 
 export type PaymentMethod = "pix" | "card" | "cash";
 
-/** Cores do tema. Omitido = tema escuro padrão (definido em globals.css). */
+/** Cores do tema. Omitido = cores padrão de globals.css. */
 export type ThemePalette = {
   colorScheme: "light" | "dark";
   bg: string;
@@ -121,7 +115,13 @@ export type ThemePalette = {
   danger: string;
 };
 
-export type StoreConfigBase = {
+export type PhoneContact = {
+  display: string;
+  /** Formato E.164 para o link tel:, ex: +551134125953 */
+  tel: string;
+};
+
+export type StoreConfig = {
   /** Identificador interno (também usado nas chaves do localStorage) */
   slug: string;
   name: string;
@@ -147,8 +147,6 @@ export type StoreConfigBase = {
     primaryForeground: string;
     /** Cor da barra do navegador no celular */
     browserColor?: string;
-    /** Fonte dos títulos */
-    displayFont?: "bricolage" | "baloo";
     /** Desenho exibido nos produtos sem foto */
     placeholder?: "utensils" | "salgado";
     palette?: ThemePalette;
@@ -173,29 +171,6 @@ export type StoreConfigBase = {
   categories: Category[];
   addonGroups: Record<string, AddonGroup>;
   products: Product[];
-};
-
-/** Loja de delivery (fluxo original da Brava) */
-export type DeliveryStoreConfig = StoreConfigBase & {
-  checkoutFlow: "delivery";
-  delivery: {
-    estimatedTime: string;
-    pickupTime: string;
-    minimumOrder: number;
-    neighborhoods: Neighborhood[];
-  };
-  pix: { key: string; keyType: string; holder: string };
-};
-
-export type PhoneContact = {
-  display: string;
-  /** Formato E.164 para o link tel:, ex: +551134125953 */
-  tel: string;
-};
-
-/** Loja que trabalha com encomendas (salgateria, doceria…) */
-export type EncomendaStoreConfig = StoreConfigBase & {
-  checkoutFlow: "encomenda";
   phones: PhoneContact[];
   /** Etiquetas exibidas no cabeçalho, ex: "Encomendas para festas" */
   highlights: string[];
@@ -221,8 +196,6 @@ export type EncomendaStoreConfig = StoreConfigBase & {
     howTo: string[];
   };
 };
-
-export type StoreConfig = DeliveryStoreConfig | EncomendaStoreConfig;
 
 export type SelectedOption = {
   groupId: string;

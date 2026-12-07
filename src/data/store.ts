@@ -4,11 +4,11 @@
  * ============================================================
  *
  *  Tudo o que é da loja fica aqui: nome, contatos, horário, regras de
- *  encomenda, entrega, WhatsApp e cores. Os produtos ficam em ./products.ts.
+ *  encomenda, WhatsApp e cores. Os produtos ficam em ./products.ts.
  *
  *  Itens marcados com TODO dependem de confirmação com a loja.
  */
-import type { EncomendaStoreConfig } from "@/types";
+import type { StoreConfig } from "@/types";
 import { addonGroups, categories, products } from "./products";
 
 /**
@@ -22,8 +22,7 @@ export const WHATSAPP_NUMBER = "5511914859324";
 /** Antecedência mínima das encomendas, em horas */
 const LEAD_TIME_HOURS = 24;
 
-export const salgateriaConfig: EncomendaStoreConfig = {
-  checkoutFlow: "encomenda",
+export const storeConfig: StoreConfig = {
   slug: "salgateria-nova-brasilia",
   name: "Salgateria Nova Brasília",
   slogan: "Salgados fresquinhos no Jardim Brasília",
@@ -54,7 +53,6 @@ export const salgateriaConfig: EncomendaStoreConfig = {
     primary: "#d7261e", // vermelho da fachada
     primaryForeground: "#ffffff",
     browserColor: "#d7261e",
-    displayFont: "baloo",
     placeholder: "salgado", // desenho de coxinha nos produtos sem foto
     palette: {
       colorScheme: "light",

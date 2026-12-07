@@ -74,7 +74,7 @@ const isCartItem = (v: unknown): v is CartItem => {
 };
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  // Sacola separada por loja (cart:brava-burger, cart:salgateria-nova-brasilia…)
+  // Chave do localStorage: cart:salgateria-nova-brasilia
   const storageKey = `cart:${useStore().slug}`;
   const [items, dispatch] = useReducer(reducer, []);
   const [ready, setReady] = useState(false);

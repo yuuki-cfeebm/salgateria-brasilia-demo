@@ -2,7 +2,7 @@ import type { StoreConfig } from "@/types";
 
 /**
  * Variáveis CSS do tema da loja. Sobrescrevem os tokens padrão de globals.css
- * (tema escuro da Brava) apenas no que a loja define.
+ * apenas no que a loja define.
  */
 export function themeCss(config: StoreConfig): string {
   const { theme } = config;
@@ -10,9 +10,6 @@ export function themeCss(config: StoreConfig): string {
     "--color-brand": theme.primary,
     "--color-brand-fg": theme.primaryForeground,
   };
-  if (theme.displayFont === "baloo") {
-    vars["--font-display"] = "var(--font-baloo), var(--font-inter), ui-sans-serif, sans-serif";
-  }
   const p = theme.palette;
   if (p) {
     Object.assign(vars, {
