@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { Minus, Pencil, Plus, ShoppingBag, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useStore } from "@/context/StoreContext";
 import { formatBRL } from "@/lib/format";
@@ -71,9 +71,15 @@ function MixForm({ product, onClose, onAdded }: { product: Product; onClose: () 
     });
   };
 
+  /** Quantidade digitada direto no campo (já limitada ao máximo do pedido) */
+  const setFlavor = (id: string, value: number) => {
+    setShowError(false);
+    setQty((prev) => ({ ...prev, [id]: value }));
+  };
+
   const hint =
     total === 0
-      ? `Escolha os sabores de ${mix.step} em ${mix.step}`
+      ? `Use + e − (de ${mix.step} em ${mix.step}) ou digite a quantidade`
       : valid
         ? `Fechou ${centoLabel(total).toLowerCase()}! Pode adicionar ou continuar escolhendo.`
         : `Faltam ${missing} para fechar ${centoLabel(next).toLowerCase()}`;
@@ -147,6 +153,12 @@ function MixForm({ product, onClose, onAdded }: { product: Product; onClose: () 
         </div>
 
         <div className="px-5 pb-6">
+          <p className="mt-4 flex items-center gap-2 rounded-2xl bg-accent/25 px-3.5 py-2.5 text-sm text-accent-fg">
+            <Pencil className="size-4 shrink-0" />
+            <span>
+              Toque no <strong>número</strong> para digitar a quantidade de cada sabor.
+            </span>
+          </p>
           {groups.map(([tag, flavors]) => (
             <section key={tag} className="mt-5">
               <h3 className="mb-1 text-sm font-bold text-muted uppercase">{GROUP_TITLES[tag]}</h3>
@@ -173,7 +185,13 @@ function MixForm({ product, onClose, onAdded }: { product: Product; onClose: () 
                         >
                           <Minus className="size-4" />
                         </button>
-                        <span className="min-w-9 text-center font-bold tabular-nums">{value}</span>
+                        <QtyInput
+                          value={value}
+                          max={mix.maxUnits - (total - value)}
+                          disabled={soldOut}
+                          label={`Quantidade de ${f.name}`}
+                          onChange={(v) => setFlavor(f.id, v)}
+                        />
                         <button
                           type="button"
                           onClick={() => change(f.id, mix.step)}
@@ -225,5 +243,62 @@ function MixForm({ product, onClose, onAdded }: { product: Product; onClose: () 
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * Número editável entre o − e o +. Parece um campo (borda, fundo claro, lápis no hover)
+ * para deixar claro que dá para digitar. Ao focar, seleciona tudo: o que for digitado substitui.
+ */
+function QtyInput({
+  value,
+  max,
+  disabled,
+  label,
+  onChange,
+}: {
+  value: number;
+  max: number;
+  disabled?: boolean;
+  label: string;
+  onChange: (value: number) => void;
+}) {
+  // Enquanto digita, guarda o texto (permite apagar tudo antes de escrever o novo número)
+  const [draft, setDraft] = useState<string | null>(null);
+  // Se o valor mudou por fora (botões, limite máximo), mostra o valor real
+  const shown = draft !== null && (Number.parseInt(draft, 10) || 0) === value ? draft : String(value);
+
+  const commit = (text: string) => {
+    const n = Number.parseInt(text, 10);
+    onChange(Number.isNaN(n) ? 0 : Math.min(Math.max(0, n), Math.max(0, max)));
+  };
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      pattern="[0-9]*"
+      enterKeyHint="done"
+      aria-label={label}
+      title="Toque para digitar a quantidade"
+      disabled={disabled}
+      value={shown}
+      onFocus={(e) => {
+        setDraft(String(value));
+        e.currentTarget.select();
+      }}
+      onChange={(e) => {
+        const digits = e.target.value.replace(/\D/g, "").slice(0, 4);
+        setDraft(digits);
+        commit(digits);
+      }}
+      onBlur={() => setDraft(null)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+      }}
+      className={`mx-1 h-9 w-14 rounded-xl border-2 text-center font-bold tabular-nums outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15 disabled:opacity-40 ${
+        value > 0 ? "border-brand/50 bg-surface text-fg" : "border-dashed border-subtle/60 bg-surface text-muted"
+      } hover:border-brand`}
+    />
   );
 }

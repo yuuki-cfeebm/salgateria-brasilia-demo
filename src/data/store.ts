@@ -97,7 +97,7 @@ export const storeConfig: StoreConfig = {
       feeLabel: "a combinar pelo WhatsApp",
     },
     howTo: [
-      "Escolha o cento de fritos ou de assados e monte os sabores de 10 em 10 (fecha em 50 ou 100).",
+      "Escolha o cento de fritos ou de assados e monte os sabores: de 10 em 10 nos botões ou digitando a quantidade (fecha em 50 ou 100).",
       `Escolha a data e o horário de retirada, com pelo menos ${LEAD_TIME_HOURS}h de antecedência.`,
       "Envie o pedido pelo WhatsApp. A loja confirma o pedido e o pagamento por lá.",
     ],
