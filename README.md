@@ -37,7 +37,7 @@ src/
 │   ├── StorePage.tsx           tema + providers
 │   ├── encomenda/
 │   │   ├── FacadeHeader.tsx       cabeçalho com as cores da fachada
-│   │   ├── MixBuilderSheet.tsx    "monte seu cento" (sabores de 10 em 10, fecha em 50/100)
+│   │   ├── MixBuilderSheet.tsx    "monte seu cento" (botões de 10 em 10 ou quantidade digitada; fecha em 50/100)
 │   │   ├── EncomendaCartSheet.tsx sacola → checkout (data, horário) → WhatsApp
 │   │   ├── AboutSection.tsx       "Como encomendar", endereço, horário, telefones
 │   │   └── DevNotice.tsx          aviso de TODO (só em `npm run dev`)
